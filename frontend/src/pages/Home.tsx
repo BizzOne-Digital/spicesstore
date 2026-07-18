@@ -149,6 +149,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== OUR STORY PREVIEW ===== */}
+      <section className="section">
+        <div className="container about-preview">
+          <FadeIn y={16} className="about-preview-visual">
+            <img src="/logo.png" alt="Spice Route" className="about-preview-logo" />
+          </FadeIn>
+          <FadeIn delay={0.1} className="about-preview-text">
+            <span className="sec-label">Our Story</span>
+            <h2 className="sec-title">Born from a love of real cooking</h2>
+            <p className="sec-sub">We started Spice Route because we could not find Indian spices in Canada that tasted the way they should. So we went back to the source — small farms in Kerala, Rajasthan, and Kashmir — and cut out everything in between.</p>
+            <Link to="/about" className="btn-outline-dark mt-4">
+              Read Our Story
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* ===== HOW TO ORDER ===== */}
       <section className="section section-muted">
         <div className="container">
@@ -173,6 +191,36 @@ export default function Home() {
                   <span className="step-num">{s.n}</span>
                   <h3 className="step-title">{s.t}</h3>
                   <p className="step-desc">{s.d}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* ===== TESTIMONIALS ===== */}
+      <section className="section section-testimonials">
+        <div className="container">
+          <FadeIn className="text-center">
+            <span className="sec-label">Customer Reviews</span>
+            <h2 className="sec-title">What our customers say</h2>
+          </FadeIn>
+          <StaggerGrid className="testimonial-grid">
+            {[
+              {n:"Priya S.",loc:"Toronto, ON",q:"The turmeric and cardamom taste nothing like what I used to buy at the regular grocery store. You can actually smell the difference the moment you open the pack."},
+              {n:"Ahmed K.",loc:"Mississauga, ON",q:"Ordered on a Tuesday, got a confirmation email the same day, and the spices arrived fresh within the week. Easy process from start to finish."},
+              {n:"Marie L.",loc:"Vancouver, BC",q:"Finally a source for real Kashmiri chilli powder in Canada. No fillers, no dull colour — just what it's supposed to taste like."},
+            ].map(t=>(
+              <StaggerItem key={t.n}>
+                <div className="testimonial-card">
+                  <div className="testimonial-stars">
+                    {Array.from({length:5}).map((_,i)=>(
+                      <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="#E8A020"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                    ))}
+                  </div>
+                  <p className="testimonial-quote">&ldquo;{t.q}&rdquo;</p>
+                  <div className="testimonial-author">{t.n}</div>
+                  <div className="testimonial-loc">{t.loc}</div>
                 </div>
               </StaggerItem>
             ))}

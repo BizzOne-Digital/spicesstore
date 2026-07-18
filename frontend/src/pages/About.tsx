@@ -13,29 +13,7 @@ export default function AboutPage() {
       <div className="about-two-col" style={{marginBottom:"5rem"}}>
         {/* Illustration */}
         <FadeIn y={16} style={{display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <svg width="340" height="320" viewBox="0 0 340 320" fill="none">
-            <circle cx="170" cy="160" r="145" fill="#FFF8E8" stroke="#E8A020" strokeWidth="1.5" strokeDasharray="12 6"/>
-            {/* Spice arrangement */}
-            <circle cx="170" cy="160" r="95" fill="#E8A020" opacity=".08"/>
-            <circle cx="170" cy="160" r="62" fill="#E8A020" opacity=".15"/>
-            <circle cx="170" cy="160" r="38" fill="#E8A020" opacity=".28"/>
-            <circle cx="170" cy="160" r="20" fill="#E8A020" opacity=".55"/>
-            <circle cx="170" cy="160" r="10" fill="#C4622D"/>
-            {/* Orbiting spice items */}
-            {[0,51,102,153,204,255,306].map((a,i)=>(
-              <g key={i}>
-                <circle cx={170+95*Math.cos(a*Math.PI/180)} cy={160+95*Math.sin(a*Math.PI/180)} r="12" fill={["#E8A020","#C4622D","#6B7C5C","#8B6914","#E8A020","#C4622D","#8B6914"][i]} opacity=".65"/>
-                <circle cx={170+95*Math.cos(a*Math.PI/180)} cy={160+95*Math.sin(a*Math.PI/180)} r="5" fill="#FDF6EC" opacity=".7"/>
-              </g>
-            ))}
-            {/* Farm icon top */}
-            <path d="M148 80 L170 55 L192 80 L188 80 L188 100 L152 100 L152 80Z" fill="#E8A020" opacity=".5"/>
-            <rect x="162" y="87" width="16" height="13" rx="1" fill="#FDF6EC" opacity=".6"/>
-            {/* Leaf decoration */}
-            <path d="M80 180 Q68 162 76 145 Q96 152 80 180Z" fill="#7A9E6B" opacity=".55"/>
-            <path d="M76 145 L80 165" stroke="#5A7A4A" strokeWidth="1.5" opacity=".5"/>
-            <path d="M256 140 Q270 122 260 106 Q240 115 256 140Z" fill="#7A9E6B" opacity=".5"/>
-          </svg>
+          <img src="/logo.png" alt="Spice Route" style={{width:220,height:220,objectFit:"contain"}} />
         </FadeIn>
 
         <FadeIn delay={0.1}>
