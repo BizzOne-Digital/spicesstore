@@ -44,13 +44,13 @@ router.post("/", async (req, res, next) => {
     await sendMail({
       to: OWNER_EMAIL(),
       subject: `New Order from ${name} — $${total.toFixed(2)}`,
-      text: `NEW ORDER RECEIVED — Spice Route\n================================\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nAddress: ${address}\n\nOrder Items:\n${itemLines}\n\nSubtotal: $${subtotal.toFixed(2)}${discountLine}\nTOTAL: $${total.toFixed(2)}\n\nNotes: ${notes || "None"}\n================================`,
+      text: `NEW ORDER RECEIVED — Original Spices\n================================\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nAddress: ${address}\n\nOrder Items:\n${itemLines}\n\nSubtotal: $${subtotal.toFixed(2)}${discountLine}\nTOTAL: $${total.toFixed(2)}\n\nNotes: ${notes || "None"}\n================================`,
     });
 
     await sendMail({
       to: email,
-      subject: "Your Spice Route Order — We Received It!",
-      text: `Hi ${name},\n\nThank you for your order! We have received it and will confirm payment details within 24 hours.\n\nYour Order:\n${itemLines}\n\nTotal: $${total.toFixed(2)}${discount > 0 ? "\n(15% discount applied for order over $100)" : ""}\n\nDelivery to: ${address}\n\nQuestions? Call us: +1 437 243 7862\n\nThank you,\nSpice Route Team`,
+      subject: "Your Original Spices Order — We Received It!",
+      text: `Hi ${name},\n\nThank you for your order! We have received it and will confirm payment details within 24 hours.\n\nYour Order:\n${itemLines}\n\nTotal: $${total.toFixed(2)}${discount > 0 ? "\n(15% discount applied for order over $100)" : ""}\n\nDelivery to: ${address}\n\nQuestions? Call us: +1 437 243 7862\n\nThank you,\nOriginal Spices Team`,
     });
 
     res.status(201).json({ success: true, order });

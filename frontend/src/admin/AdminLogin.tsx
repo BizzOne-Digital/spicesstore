@@ -26,7 +26,7 @@ export default function AdminLogin() {
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FDF6EC" }}>
       <form onSubmit={handleSubmit} className="contact-form-wrap" style={{ width: "100%", maxWidth: "22rem" }}>
         <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: "1.6rem", color: "#2C1810", textAlign: "center" }}>Admin Login</h2>
-        <p style={{ textAlign: "center", color: "rgba(44,24,16,0.5)", fontSize: "0.85rem", marginBottom: "0.5rem" }}>Spice Route Admin Panel</p>
+        <p style={{ textAlign: "center", color: "rgba(44,24,16,0.5)", fontSize: "0.85rem", marginBottom: "0.5rem" }}>Original Spices Admin Panel</p>
         <div className="form-group">
           <label className="form-label">Username</label>
           <input className="form-input" value={username} onChange={e=>setUsername(e.target.value)} required autoFocus/>

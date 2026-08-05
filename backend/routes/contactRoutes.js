@@ -15,8 +15,8 @@ router.post("/", async (req, res, next) => {
 
     await sendMail({
       to: process.env.OWNER_EMAIL || "akshayprashar6@gmail.com",
-      subject: `Contact from ${name} — Spice Route Website`,
-      text: `CONTACT MESSAGE — Spice Route\n==============================\nFrom: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\n\nMessage:\n${message}\n==============================`,
+      subject: `Contact from ${name} — Original Spices Website`,
+      text: `CONTACT MESSAGE — Original Spices\n==============================\nFrom: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\n\nMessage:\n${message}\n==============================`,
     });
 
     res.status(201).json({ success: true, contact });

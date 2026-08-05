@@ -21,7 +21,7 @@ export default function AdminLayout() {
             <circle cx="19" cy="22" r="3.5" fill="#2C1810"/>
           </svg>
           <div>
-            <span className="admin-brand-text-top">Spice Route</span>
+            <span className="admin-brand-text-top">Original Spices</span>
             <span className="admin-brand-text-bot">Admin</span>
           </div>
         </div>

@@ -153,12 +153,12 @@ export default function Home() {
       <section className="section">
         <div className="container about-preview">
           <FadeIn y={16} className="about-preview-visual">
-            <img src="/logo.png" alt="Spice Route" className="about-preview-logo" />
+            <img src="/logo.png" alt="Original Spices" className="about-preview-logo" />
           </FadeIn>
           <FadeIn delay={0.1} className="about-preview-text">
             <span className="sec-label">Our Story</span>
             <h2 className="sec-title">Born from a love of real cooking</h2>
-            <p className="sec-sub">We started Spice Route because we could not find Indian spices in Canada that tasted the way they should. So we went back to the source — small farms in Kerala, Rajasthan, and Kashmir — and cut out everything in between.</p>
+            <p className="sec-sub">We started Original Spices because we could not find Indian spices in Canada that tasted the way they should. So we went back to the source — small farms in Kerala, Rajasthan, and Kashmir — and cut out everything in between.</p>
             <Link to="/about" className="btn-outline-dark mt-4">
               Read Our Story
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

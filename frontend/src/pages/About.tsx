@@ -7,13 +7,13 @@ export default function AboutPage() {
       <FadeIn style={{maxWidth:"38rem",marginBottom:"4rem"}}>
         <span className="sec-label">Our Story</span>
         <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(2rem,4vw,3.2rem)",color:"#2C1810",margin:"0.5rem 0 1rem",lineHeight:1.1}}>Born from a love of real cooking</h1>
-        <p style={{color:"rgba(44,24,16,0.6)",fontSize:"1.05rem",lineHeight:1.78}}>We started Spice Route because we could not find Indian spices in Canada that tasted the way they should. Everything was old, faded, or mixed with fillers. So we went back to the source.</p>
+        <p style={{color:"rgba(44,24,16,0.6)",fontSize:"1.05rem",lineHeight:1.78}}>We started Original Spices because we could not find Indian spices in Canada that tasted the way they should. Everything was old, faded, or mixed with fillers. So we went back to the source.</p>
       </FadeIn>
 
       <div className="about-two-col" style={{marginBottom:"5rem"}}>
         {/* Illustration */}
         <FadeIn y={16} style={{display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <img src="/logo.png" alt="Spice Route" style={{width:220,height:220,objectFit:"contain"}} />
+          <img src="/logo.png" alt="Original Spices" style={{width:220,height:220,objectFit:"contain"}} />
         </FadeIn>
 
         <FadeIn delay={0.1}>

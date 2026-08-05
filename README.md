@@ -1,4 +1,4 @@
-# Spice Route — MERN Stack
+# Original Spices — MERN Stack
 
 Converted from the original Next.js site into a full MERN application:
 

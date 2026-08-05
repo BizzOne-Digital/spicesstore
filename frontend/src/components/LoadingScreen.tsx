@@ -30,7 +30,7 @@ export default function LoadingScreen() {
         >
           <motion.img
             src="/logo.png"
-            alt="Spice Route"
+            alt="Original Spices"
             style={{ height: 110, width: "auto" }}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}

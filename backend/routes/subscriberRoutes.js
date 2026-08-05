@@ -26,8 +26,8 @@ router.post("/", async (req, res, next) => {
 
     await sendMail({
       to: email,
-      subject: "Your 10% Discount — Spice Route",
-      text: `Hi ${name}!\n\nThank you for joining Spice Route.\n\nYour 10% discount code: WELCOME10\n\nUse this on your first order. Just mention it in the order notes or contact us with your order.\n\nHappy cooking!\nSpice Route Team\n+1 437 243 7862`,
+      subject: "Your 10% Discount — Original Spices",
+      text: `Hi ${name}!\n\nThank you for joining Original Spices.\n\nYour 10% discount code: WELCOME10\n\nUse this on your first order. Just mention it in the order notes or contact us with your order.\n\nHappy cooking!\nOriginal Spices Team\n+1 437 243 7862`,
     });
 
     res.status(201).json({ success: true });

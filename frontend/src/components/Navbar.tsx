@@ -8,7 +8,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="navbar-logo">
-          <img src="/logo.png" alt="Spice Route" style={{ height: 76, width: "auto" }} />
+          <img src="/logo.png" alt="Original Spices" style={{ height: 76, width: "auto" }} />
         </Link>
 
         <div className="navbar-links">

@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-              <img src="/logo.png" alt="Spice Route" style={{ height: 84, width: "auto" }} />
+              <img src="/logo.png" alt="Original Spices" style={{ height: 84, width: "auto" }} />
             </div>
             <p className="footer-brand-desc">Authentic Indian spicess sourced directly from farms across India. Delivered to your door across Canada.</p>
             <div className="footer-contact-links">
@@ -36,7 +36,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© 2024 Spice Route. All rights reserved.</p>
+          <p>© 2024 Original Spices. All rights reserved.</p>
           <p>Shipping across Canada</p>
         </div>
       </div>
