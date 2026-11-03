@@ -15,6 +15,7 @@ export default function SpiceCard({ spice }: { spice: Product }) {
           alt={spice.name}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s ease" }}
           className="spice-img"
+          onError={e => { e.currentTarget.style.display = "none"; }}
         />
         <div style={{
           position: "absolute", inset: 0,
