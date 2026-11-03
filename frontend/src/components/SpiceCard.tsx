@@ -2,6 +2,20 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Product } from "../lib/api";
 
+export function SpiceCardSkeleton() {
+  return (
+    <div className="spice-card spice-card-skeleton" aria-hidden="true">
+      <div className="spice-card-img skeleton-block"/>
+      <div className="spice-card-body">
+        <div className="skeleton-line" style={{width:"60%", height:18}}/>
+        <div className="skeleton-line" style={{width:"40%"}}/>
+        <div className="skeleton-line"/>
+        <div className="skeleton-line" style={{width:"80%"}}/>
+      </div>
+    </div>
+  );
+}
+
 export default function SpiceCard({ spice }: { spice: Product }) {
   return (
     <motion.div
@@ -11,10 +25,14 @@ export default function SpiceCard({ spice }: { spice: Product }) {
     >
       <div className="spice-card-img" style={{ backgroundColor: spice.bgColor, position: "relative" }}>
         <img
-          src={spice.image || `/spices/${spice.slug}.jpg`}
+          src={spice.image || `/spices/${spice.slug}.webp`}
           alt={spice.name}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s ease" }}
           className="spice-img"
+          loading="lazy"
+          decoding="async"
+          width={600}
+          height={450}
           onError={e => { e.currentTarget.style.display = "none"; }}
         />
         <div style={{

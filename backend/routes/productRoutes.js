@@ -7,7 +7,9 @@ const router = Router();
 // Public: list products
 router.get("/", async (req, res, next) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 });
+    const products = await Product.find().sort({ createdAt: 1, _id: 1 }).lean();
+    // Let Vercel's edge cache serve the list so visitors don't wait on a cold function + DB connect
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400");
     res.json({ success: true, products });
   } catch (err) {
     next(err);

@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { api, Product } from "../lib/api";
-import SpiceCard from "../components/SpiceCard";
+import { api, readCachedProducts, Product } from "../lib/api";
+import SpiceCard, { SpiceCardSkeleton } from "../components/SpiceCard";
 import FadeIn from "../components/FadeIn";
 import { StaggerGrid, StaggerItem } from "../components/StaggerGrid";
 
 export default function Home() {
-  const [spices, setSpices] = useState<Product[]>([]);
+  const [spices, setSpices] = useState<Product[]>(readCachedProducts);
 
   useEffect(() => {
-    api.getProducts().then(r => setSpices(r.products)).catch(() => {});
+    api.getProductsCached().then(setSpices).catch(() => {});
   }, []);
 
   const featured = spices.filter(s=>s.featured).slice(0,4);
@@ -133,6 +133,7 @@ export default function Home() {
             <h2 className="sec-title">Customer Favourites</h2>
             <p className="sec-sub mx-auto">These are the spices our customers keep coming back for — fresh, aromatic, and exactly as they should be.</p>
           </FadeIn>
+          {!featured.length&&<div className="cards-grid">{Array.from({length:4},(_,i)=><SpiceCardSkeleton key={i}/>)}</div>}
           <StaggerGrid className="cards-grid">
             {featured.map(s=>(
               <StaggerItem key={s._id}>

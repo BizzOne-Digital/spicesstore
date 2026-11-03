@@ -74,6 +74,25 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return data;
 }
 
+const PRODUCTS_CACHE_KEY = "products_cache_v1";
+let productsPromise: Promise<Product[]> | null = null;
+
+export function readCachedProducts(): Product[] {
+  try { return JSON.parse(localStorage.getItem(PRODUCTS_CACHE_KEY) || "[]"); } catch { return []; }
+}
+
+function loadProductsCached(): Promise<Product[]> {
+  if (!productsPromise) {
+    productsPromise = request<{ success: boolean; products: Product[] }>("/products")
+      .then(r => {
+        try { localStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(r.products)); } catch { /* storage full/blocked */ }
+        return r.products;
+      })
+      .catch(err => { productsPromise = null; throw err; });
+  }
+  return productsPromise;
+}
+
 async function uploadImage(file: File): Promise<{ success: boolean; url: string }> {
   const formData = new FormData();
   formData.append("image", file);
@@ -89,6 +108,8 @@ async function uploadImage(file: File): Promise<{ success: boolean; url: string 
 
 export const api = {
   getProducts: () => request<{ success: boolean; products: Product[] }>("/products"),
+  // Cached version for storefront pages: returns last-seen products instantly, refreshes in background
+  getProductsCached: loadProductsCached,
   getProduct: (slug: string) => request<{ success: boolean; product: Product }>(`/products/${slug}`),
   createProduct: (body: Partial<Product>) =>
     request<{ success: boolean; product: Product }>("/products", { method: "POST", body: JSON.stringify(body) }),

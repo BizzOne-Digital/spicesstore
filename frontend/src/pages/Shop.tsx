@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { api, categories, Product } from "../lib/api";
-import SpiceCard from "../components/SpiceCard";
+import { api, readCachedProducts, categories, Product } from "../lib/api";
+import SpiceCard, { SpiceCardSkeleton } from "../components/SpiceCard";
 import OrderForm from "../components/OrderForm";
 import FadeIn from "../components/FadeIn";
 
@@ -11,10 +11,10 @@ export default function Shop() {
   const pre = params.get("order") || undefined;
   const [cat, setCat] = useState("All");
   const [q, setQ] = useState("");
-  const [spices, setSpices] = useState<Product[]>([]);
+  const [spices, setSpices] = useState<Product[]>(readCachedProducts);
 
   useEffect(() => {
-    api.getProducts().then(r => setSpices(r.products)).catch(() => {});
+    api.getProductsCached().then(setSpices).catch(() => {});
   }, []);
 
   const filtered = spices.filter(s=>{
@@ -30,7 +30,7 @@ export default function Shop() {
       <FadeIn style={{marginBottom:"2.5rem"}}>
         <span className="sec-label">All Products</span>
         <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"2.5rem",color:"#2C1810",margin:"0.4rem 0 0.3rem"}}>Our Spice Collection</h1>
-        <p style={{color:"rgba(44,24,16,0.5)",fontSize:"0.9rem"}}>20 authentic Indian spices — pure, fresh, and ready to ship.</p>
+        <p style={{color:"rgba(44,24,16,0.5)",fontSize:"0.9rem"}}>Authentic Indian spices — pure, fresh, and ready to ship.</p>
       </FadeIn>
 
       <div className="shop-layout">
@@ -42,6 +42,7 @@ export default function Shop() {
             ))}
           </div>
           <div className="cards-grid" style={{marginTop:0}}>
+            {!spices.length&&Array.from({length:6},(_,i)=><SpiceCardSkeleton key={i}/>)}
             <AnimatePresence mode="popLayout">
               {filtered.map(s=>(
                 <motion.div
@@ -57,7 +58,7 @@ export default function Shop() {
               ))}
             </AnimatePresence>
           </div>
-          {!filtered.length&&<p style={{textAlign:"center",padding:"4rem",color:"rgba(44,24,16,0.35)",fontFamily:"'Playfair Display',serif",fontSize:"1.2rem"}}>No spices found.</p>}
+          {spices.length>0&&!filtered.length&&<p style={{textAlign:"center",padding:"4rem",color:"rgba(44,24,16,0.35)",fontFamily:"'Playfair Display',serif",fontSize:"1.2rem"}}>No spices found.</p>}
         </div>
         <div>
           <div style={{position:"sticky",top:"104px"}}>
