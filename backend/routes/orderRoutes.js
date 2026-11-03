@@ -21,8 +21,11 @@ router.post("/", async (req, res, next) => {
       const product = await Product.findById(it.productId || it.spiceId).catch(() => null);
       if (!product) continue;
       const quantity = Math.max(1, parseInt(it.quantity) || 1);
-      resolvedItems.push({ product: product._id, name: product.name, price: product.price, quantity });
-      subtotal += product.price * quantity;
+      const variant = product.variants?.find((v) => v.weight === it.weight) || product.variants?.[0];
+      const price = variant ? variant.price : product.price;
+      const name = variant ? `${product.name} (${variant.weight})` : product.name;
+      resolvedItems.push({ product: product._id, name, price, quantity });
+      subtotal += price * quantity;
     }
     if (!resolvedItems.length) {
       return res.status(400).json({ success: false, message: "No valid items in order" });

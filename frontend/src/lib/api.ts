@@ -1,5 +1,10 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+export interface Variant {
+  weight: string;
+  price: number;
+}
+
 export interface Product {
   _id: string;
   slug: string;
@@ -12,6 +17,7 @@ export interface Product {
   color: string;
   bgColor: string;
   featured?: boolean;
+  variants?: Variant[];
   benefits: string[];
   image?: string;
   inStock?: boolean;

@@ -61,7 +61,7 @@ export default function Shop() {
         </div>
         <div>
           <div style={{position:"sticky",top:"104px"}}>
-            <OrderForm preselectedId={preselected} spices={spices}/>
+            <OrderForm key={preselected||"none"} preselectedId={preselected} spices={spices}/>
             <div className="sidebar-note">Orders over <strong>$100</strong> get <strong>15% off</strong> automatically applied.</div>
             <div className="sidebar-phone">
               <p>Prefer to order by phone?</p>

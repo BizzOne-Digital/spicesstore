@@ -4,8 +4,15 @@ import { api, Product } from "../lib/api";
 const emptyForm = {
   slug: "", name: "", hindiName: "", description: "", weight: "", price: 0,
   category: "Whole Spices", color: "#E8A020", bgColor: "#FFF8E8", featured: false,
-  benefits: "", image: "", inStock: true,
+  benefits: "", image: "", inStock: true, variants: "",
 };
+
+// "200g: 5, 400g: 8" <-> [{weight:"200g",price:5},{weight:"400g",price:8}]
+const parseVariants = (text: string) => text.split(",").map(part => {
+  const [weight, price] = part.split(":").map(x => x.trim());
+  return { weight, price: Number(price) };
+}).filter(v => v.weight && !isNaN(v.price));
+const formatVariants = (p: Product) => (p.variants || []).map(v => `${v.weight}: ${v.price}`).join(", ");
 
 export default function AdminProducts() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -36,7 +43,7 @@ export default function AdminProducts() {
       slug: p.slug, name: p.name, hindiName: p.hindiName, description: p.description,
       weight: p.weight, price: p.price, category: p.category, color: p.color,
       bgColor: p.bgColor, featured: !!p.featured, benefits: p.benefits.join(", "),
-      image: p.image || "", inStock: p.inStock !== false,
+      image: p.image || "", inStock: p.inStock !== false, variants: formatVariants(p),
     });
     setShowForm(true);
     setError("");
@@ -48,6 +55,7 @@ export default function AdminProducts() {
     const payload = {
       ...form,
       price: Number(form.price),
+      variants: parseVariants(form.variants),
       benefits: form.benefits.split(",").map(b => b.trim()).filter(Boolean),
     };
     try {
@@ -148,7 +156,7 @@ export default function AdminProducts() {
                         )}
                         <div>
                           <div className="admin-row-name">{p.name}</div>
-                          <div className="admin-row-sub">{p.hindiName} · {p.weight}</div>
+                          <div className="admin-row-sub">{p.hindiName} · {p.variants?.length ? p.variants.map(v=>v.weight).join(" / ") : p.weight}</div>
                         </div>
                       </div>
                     </td>
@@ -191,6 +199,10 @@ export default function AdminProducts() {
               <div className="form-row-2">
                 <div className="form-group"><label className="form-label">Hindi Name</label><input className="form-input" value={form.hindiName} onChange={e=>setForm(p=>({...p,hindiName:e.target.value}))}/></div>
                 <div className="form-group"><label className="form-label">Weight</label><input className="form-input" value={form.weight} onChange={e=>setForm(p=>({...p,weight:e.target.value}))}/></div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Sizes &amp; Prices (optional — overrides Weight/Price)</label>
+                <input className="form-input" placeholder="200g: 5, 400g: 8, 800g: 14" value={form.variants} onChange={e=>setForm(p=>({...p,variants:e.target.value}))}/>
               </div>
               <div className="form-group"><label className="form-label">Description</label><textarea className="form-input" rows={3} value={form.description} onChange={e=>setForm(p=>({...p,description:e.target.value}))}/></div>
               <div className="form-row-2">

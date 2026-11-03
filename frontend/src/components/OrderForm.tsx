@@ -3,8 +3,16 @@ import { api, Product } from "../lib/api";
 
 interface Item { spiceId: string; quantity: number; }
 
+// Each orderable option is one product + size, encoded as "productId|weight"
+const optionKey = (id: string, weight: string) => `${id}|${weight}`;
+
 export default function OrderForm({ preselectedId, spices }: { preselectedId?: string; spices: Product[] }) {
-  const [items, setItems] = useState<Item[]>([{ spiceId: preselectedId||"", quantity: 1 }]);
+  const options = spices.filter(s=>s.inStock!==false).flatMap(s=>
+    (s.variants?.length ? s.variants : [{weight:s.weight, price:s.price}])
+      .map(v=>({ key: optionKey(s._id, v.weight), label: `${s.name}${v.weight?` (${v.weight})`:""} — $${v.price}`, price: v.price, productId: s._id, weight: v.weight }))
+  );
+  const preKey = preselectedId ? options.find(o=>o.productId===preselectedId)?.key || "" : "";
+  const [items, setItems] = useState<Item[]>([{ spiceId: preKey, quantity: 1 }]);
   const [form, setForm] = useState({ name:"", email:"", phone:"", address:"", notes:"" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -14,7 +22,7 @@ export default function OrderForm({ preselectedId, spices }: { preselectedId?: s
   const removeItem = (i:number) => setItems(p=>p.filter((_,x)=>x!==i));
   const updateItem = (i:number, k:keyof Item, v:string|number) => setItems(p=>{const u=[...p];u[i]={...u[i],[k]:v};return u;});
 
-  const subtotal = items.reduce((s,it)=>{const sp=spices.find(x=>x._id===it.spiceId);return s+(sp?sp.price*it.quantity:0);},0);
+  const subtotal = items.reduce((s,it)=>{const o=options.find(x=>x.key===it.spiceId);return s+(o?o.price*it.quantity:0);},0);
   const disc15 = subtotal>=100; const discAmt = disc15 ? subtotal*0.15 : 0; const total = subtotal-discAmt;
 
   const handleSubmit = async (e:React.FormEvent) => {
@@ -25,7 +33,7 @@ export default function OrderForm({ preselectedId, spices }: { preselectedId?: s
     try {
       await api.placeOrder({
         ...form,
-        items: valid.map(i=>({ productId: i.spiceId, quantity: i.quantity })),
+        items: valid.map(i=>{const [productId, weight]=i.spiceId.split("|");return { productId, weight, quantity: i.quantity };}),
       });
       setSubmitted(true);
     } catch {
@@ -70,7 +78,7 @@ export default function OrderForm({ preselectedId, spices }: { preselectedId?: s
             <div key={i} className="spice-row">
               <select className="form-input" style={{flex:1}} value={item.spiceId} onChange={e=>updateItem(i,"spiceId",e.target.value)}>
                 <option value="">— Select a spice —</option>
-                {spices.map(s=><option key={s._id} value={s._id}>{s.name} ({s.weight}) — ${s.price}</option>)}
+                {options.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}
               </select>
               <input className="form-input spice-qty" type="number" min={1} max={20} value={item.quantity} onChange={e=>updateItem(i,"quantity",parseInt(e.target.value)||1)}/>
               {items.length>1&&<button type="button" className="remove-btn" onClick={()=>removeItem(i)}>

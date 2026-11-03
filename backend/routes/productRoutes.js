@@ -38,7 +38,13 @@ router.post("/", requireAdmin, async (req, res, next) => {
 // Admin: update product
 router.put("/:id", requireAdmin, async (req, res, next) => {
   try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+    const update = { ...req.body };
+    // findByIdAndUpdate skips the schema's pre-validate hook, so sync weight/price here
+    if (Array.isArray(update.variants) && update.variants.length) {
+      update.weight = update.variants[0].weight;
+      update.price = update.variants[0].price;
+    }
+    const product = await Product.findByIdAndUpdate(req.params.id, update, {
       new: true,
       runValidators: true,
     });
