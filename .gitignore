@@ -41,3 +41,9 @@ yarn-error.log*
 # Raw product photo sources (web copies live in frontend/public/spices)
 frontend/public/[0-9][0-9]-*.png
 frontend/public/*.zip
+frontend/public/red-chilli-powder.png
+frontend/public/kashmiri-red-chilli-powder.png
+frontend/public/turmeric-powder.png
+frontend/public/coriander-powder.png
+frontend/public/amchur-powder.png
+frontend/public/green-cardamom.png
