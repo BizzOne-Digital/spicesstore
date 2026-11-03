@@ -6,6 +6,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!spices/).*)", "destination": "/index.html" }
   ]
 }

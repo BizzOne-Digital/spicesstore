@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Product } from "../lib/api";
 
+// Bump when product photos change so browsers drop old cached copies
+const IMAGE_VERSION = 2;
+
 export function SpiceCardSkeleton() {
   return (
     <div className="spice-card spice-card-skeleton" aria-hidden="true">
@@ -25,7 +28,7 @@ export default function SpiceCard({ spice }: { spice: Product }) {
     >
       <div className="spice-card-img" style={{ backgroundColor: spice.bgColor, position: "relative" }}>
         <img
-          src={spice.image || `/spices/${spice.slug}.webp`}
+          src={spice.image || `/spices/${spice.slug}.webp?v=${IMAGE_VERSION}`}
           alt={spice.name}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s ease" }}
           className="spice-img"
